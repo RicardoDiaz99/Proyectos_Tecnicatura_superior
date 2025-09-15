@@ -1,0 +1,76 @@
+https://github.com/RicardoDiaz99/Proyectos_Tecnicatura_superior.git
+
+
+@startuml
+title Diagrama de Clases - Control de Stock
+
+class Producto {
+  - id: int
+  - nombre: string
+  - descripcion: string
+  - precio: float
+  - stockActual: int
+  - stockMinimo: int
+  + actualizarStock(cantidad: int)
+}
+
+class Categoria {
+  - id: int
+  - nombre: string
+  + agregarProducto(p: Producto)
+}
+
+class Proveedor {
+  - id: int
+  - nombre: string
+  - telefono: string
+  - direccion: string
+  + registrarPedido(pedido: PedidoCompra)
+}
+
+class Cliente {
+  - id: int
+  - nombre: string
+  - telefono: string
+  - direccion: string
+}
+
+class Movimiento {
+  - id: int
+  - fecha: Date
+  - tipo: string  <<entrada/salida>>
+  - cantidad: int
+  + registrarMovimiento()
+}
+
+class PedidoCompra {
+  - id: int
+  - fecha: Date
+  - estado: string
+  + confirmar()
+}
+
+class Venta {
+  - id: int
+  - fecha: Date
+  - total: float
+  + registrarVenta()
+}
+
+class Usuario {
+  - id: int
+  - nombre: string
+  - rol: string
+  + login()
+}
+
+' Relaciones
+Categoria "1" -- "0..*" Producto
+Proveedor "1" -- "0..*" PedidoCompra
+PedidoCompra "1" -- "0..*" Producto
+Cliente "1" -- "0..*" Venta
+Venta "1" -- "0..*" Producto
+Producto "1" -- "0..*" Movimiento
+Usuario "1" -- "0..*" Movimiento
+
+@enduml
